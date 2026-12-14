@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRADEDJAY Signal Mini App — Analyse Multi-Stratégies</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #070d19;
+      color: #f8fafc;
+      padding: 16px;
+    }
+
+    .app-container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+    }
+
+    .badge {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .strategies-box {
+      background: #0b1220;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .strategies-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #60a5fa;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .strategy-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      background: #172033;
+      color: #e2e8f0;
+      border: 1px solid #283548;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pairs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pair-btn, .tf-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+
+    .pair-btn:hover, .tf-btn:hover {
+      border-color: #60a5fa;
+    }
+
+    .active {
+      background: #2563eb;
+      border-color: #93c5fd;
+      color: #ffffff;
+    }
+
+    .tf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .signal-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #10b981;
+      color: #052e22;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .signal-btn:active {
+      transform: scale(0.99);
+    }
+
+    .signal-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .result-card {
+      background: #0b1220;
+      border: 1px solid #1e293b;
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .signal-status {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .call-text { color: #34d399; }
+    .put-text { color: #f87171; }
+    .wait-text { color: #fbbf24; }
+    .err-text { color: #fb7185; }
+
+    .conf-pill {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 700;
+    }
+
+    .detail-row {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .detail-row strong {
+      color: #f8fafc;
+    }
+
+    .disclaimer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #94a3b8;
+      line-height: 1.45;
+      border-top: 1px solid #1e293b;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <div class="brand">TRADEDJAY SIGNAL BOT</div>
+      <div class="badge">CONFLUENCE ≥ 3/4</div>
+    </div>
+
+    <div class="subtitle">
+      Analyse multi-critères en temps réel (pas de signal aléatoire) : attend l'alignement de plusieurs règles techniques avant de proposer un setup.
+    </div>
+
+    <div class="strategies-box">
+      <div class="strategies-title">Stratégies &amp; Critères Analysés</div>
+      <div class="strategy-tags">
+        <span class="tag">Candlestick Psychology</span>
+        <span class="tag">Engulfing &amp; Pin Bar</span>
+        <span class="tag">Price Action &amp; Rejet</span>
+        <span class="tag">Strong Trendline (EMA 8/21/50)</span>
+        <span class="tag">Support &amp; Résistance (Multi-Touch)</span>
+        <span class="tag">Supply &amp; Demand Zones</span>
+        <span class="tag">RSI (14) Confluence</span>
+      </div>
+    </div>
+
+    <span class="section-label">1. Choisir une paire</span>
+    <div class="pairs-grid" id="pairs">
+      <button class="pair-btn active" onclick="selectPair(this, 'EUR/USD')">EUR/USD</button>
+      <button class="pair-btn" onclick="selectPair(this, 'GBP/USD')">GBP/USD</button>
+      <button class="pair-btn" onclick="selectPair(this, 'USD/JPY')">USD/JPY</button>
+      <button class="pair-btn" onclick="selectPair(this, 'GBP/JPY')">GBP/JPY</button>
+      <button class="pair-btn" onclick="selectPair(this, 'AUD/CAD')">AUD/CAD</button>
+      <button class="pair-btn" onclick="selectPair(this, 'GBP/CHF')">GBP/CHF</button>
+      <button class="pair-btn" onclick="selectPair(this, 'EUR/JPY')">EUR/JPY</button>
+      <button class="pair-btn" onclick="selectPair(this, 'USD/CAD')">USD/CAD</button>
+    </div>
+
+    <span class="section-label">2. Choisir le timeframe</span>
+    <div class="tf-grid" id="timeframes">
+      <button class="tf-btn active" onclick="selectTf(this, '1m')">1m</button>
+      <button class="tf-btn" onclick="selectTf(this, '3m')">3m</button>
+      <button class="tf-btn" onclick="selectTf(this, '5m')">5m</button>
+      <button class="tf-btn" onclick="selectTf(this, '15m')">15m</button>
+    </div>
+
+    <button class="signal-btn" id="btnSignal" onclick="getSignal()">Obtenir un signal</button>
+
+    <div class="result-card" id="result">
+      <div class="signal-status">
+        <span class="wait-text">EN ATTENTE D'ANALYSE</span>
+        <span class="conf-pill">Prêt</span>
+      </div>
+      <div class="detail-row">
+        Sélectionne une paire et un timeframe, puis appuie sur <strong>Obtenir un signal</strong> pour vérifier la confluence technique.
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Gestion du risque &amp; psychologie :</strong> Ce scanner calcule des probabilités techniques à partir des données de marché. Respecte toujours ton <em>Money Management</em>, la discipline émotionnelle et la validation visuelle sur ton graphique.
+    </div>
+  </div>
+
+  <script>
+    let selectedPair = "EUR/USD";
+    let selectedTf = "1m";
+
+    function selectPair(el, pair) {
+      selectedPair = pair;
+      document.querySelectorAll(".pair-btn").forEach((b) => b.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function selectTf(el, tf) {
+      selectedTf = tf;
+      document.querySelectorAll(".tf-btn").forEach((b) => b.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function getSignalClass(signalText) {
+      const s = (signalText || "").toUpperCase();
+      if (s.includes("CALL")) return "call-text";
+      if (s.includes("PUT")) return "put-text";
+      return "wait-text";
+    }
+
+    async function getSignal() {
+      const btn = document.getElementById("btnSignal");
+      const box = document.getElementById("result");
+
+      btn.disabled = true;
+      btn.textContent = "Analyse en cours...";
+
+      box.innerHTML = `
+        <div class="signal-status">
+          <span class="wait-text">SCAN DES STRATÉGIES...</span>
+          <span class="conf-pill">${selectedTf}</span>
+        </div>
+        <div class="detail-row">
+          Vérification de la tendance (EMA), des zones Support/Résistance &amp; Supply/Demand, des bougies et du RSI pour <strong>${selectedPair}</strong>...
+        </div>
+      `;
+
+      try {
+        const url = `/api/signal?pair=${encodeURIComponent(selectedPair)}&timeframe=${encodeURIComponent(selectedTf)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!res.ok || data.error) {
+          box.innerHTML = `
+            <div class="signal-status">
+              <span class="err-text">ERREUR D'ANALYSE</span>
+              <span class="conf-pill">API</span>
+            </div>
+            <div class="detail-row">${data.error || "Impossible de récupérer le signal."}</div>
+          `;
+          return;
+        }
+
+        const sigClass = getSignalClass(data.signal);
+        const conf = data.confidence !== undefined ? `${data.confidence}%` : "N/A";
+
+        box.innerHTML = `
+          <div class="signal-status">
+            <span class="${sigClass}">${data.signal}</span>
+            <span class="conf-pill">Fiabilité : ${conf}</span>
+          </div>
+          <div class="detail-row"><strong>Paire / Timeframe :</strong> ${data.pair} (${data.timeframe})</div>
+          <div class="detail-row"><strong>Confluence &amp; Structure :</strong> ${data.structure}</div>
+          <div class="detail-row"><strong>Prix actuel :</strong> ${data.price ?? "N/A"}</div>
+          <div class="detail-row"><strong>Heure :</strong> ${data.time}</div>
+        `;
+      } catch (err) {
+        box.innerHTML = `
+          <div class="signal-status">
+            <span class="err-text">ERREUR RÉSEAU</span>
+            <span class="conf-pill">Connexion</span>
+          </div>
+          <div class="detail-row">${err.message}</div>
+        `;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Obtenir un signal";
+      }
+    }
+  </script>
+</body>
+</html>
